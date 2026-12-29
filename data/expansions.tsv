@@ -1,165 +1,323 @@
-action	ci cron githubact schedul workflow yaml
-agent	agentic autonom functioncal llmagent mcp toolcal
-api	curl endpoint http json request rest
-apikey	credenti key secret token
-appengin	cloud deploy gcp
-assign	deadlin ga gradedassign mark scor submis
-audio	ffmpeg sound speech transcript
-auth	authentic jwt login oauth ses signin token
-authentic	auth jwt login oauth ses token
+action	ci cron github pipelin schedul workflow yaml
+agent	acting autonom cal funct llm loop mcp memory observ plan reason reflect tool
+agentic	acting agent autonom cal funct llm loop mcp memory observ plan reason reflect tool
+anonymiz	data mask person pii privacy sensit
+anthropic	api claud llm model
+api	curl endpoint http json key request rest
+apify	autom brows crawl scrap spid
+apikey	api credenti environ key secret token variabl
+appengin	app cloud deploy engin gcp
+assign	deadlin grad mark scor submis
+async	await concurrency parallel thread
+asyncio	async await concurrency parallel thread
+audio	convert extract ffmpeg fram subtitl
+auth	authentic cooki jwt login oauth ses token
+authentic	cooki jwt login oauth ses token
+authoriz	acces auth permis rol token
+autom	app n8n trig workflow zapi
+awk	expres find match pattern regular replac
 bash	command linux script shel termin
-beautifulsoup	bs4 html pars scrap
+beautifulsoup	beautiful html pars scrap selector soup
+benchmark	eval evalu metric raga scor test
+bootcamp	cours ideat introduct overview workshop
+bounty	bug report secur vulnerabil
+branch	control git github repository vers
+bs4	beautiful html pars scrap selector soup
+budget	cost llm pric token
+bugbounty	bounty bug report secur vulnerabil
+cach	prompt redis semantic
 certific	credit diploma grad result
-chatgpt	gpt llm model openai
-cloud	appengin cloudbuild cloudrun deploy gcp host serv
-cloudbuild	build cloud deploy gcp
-cloudflar	dns domain ngrok tunnel work
-cloudrun	appengin cloud contain deploy dock gcp
-colab	googlecolab gpu jupyt notebook
+chart	dashboard graph plot visu
+chatgpt	api gpt key llm model openai
+chunk	lat overlap segment split token
+claud	anthropic api llm model
+clean	duplic mis tidy transform trim
+cli	bash command linux script shel termin
+cloud	app build comput deploy engin gcp googl host run serv storag
+cloudbuild	build cd ci cloud contain deploy gcp
+cloudflar	dns domain pag tunnel work
+cloudrun	cloud contain deploy dock gcp run serverles
+codex	ai assistant claud cod coding copilot cursor
+coding	ai assistant claud cod codex copilot cursor
+colab	googl gpu jupyt notebook
+commit	control git github repository vers
 compos	contain dock servic yaml
-contain	containeriz dock imag podman
-cor	alloworigin crossorigin head middlewar origin preflight
-crawl	scrap spid
-cron	cronexpres cronjob githubact schedul
-css	clas html id selector styl
-csv	commaseparat delimit excel fil panda
-curl	api http post request
-dashboard	mark port scor student
-deadlin	dat due lastd submis
-deploy	appengin cloudrun contain dock gcp heroku host netlify publish rend streamlit vercel
-devtool	chromedevtool consol element inspect network
-dns	cloudflar domain namecheap nameserv record
-dock	build compos contain dockerfil imag
-dockerfil	build contain dock imag
-domain	cloudflar dns host namecheap
-dotenv	config env environmentvariabl secret
+conda	dependency environ instal packag python uv virtu
+contain	build dock imag podman
+containeriz	build contain dock imag podman
+context	engineer prompt retriev token window
+cooki	authentic jwt login ses
+copilot	ai assistant claud cod codex coding cursor
+cor	allow cros head middlewar origin preflight
+cost	budget llm pric token
+crawl	autom beautifulsoup brows download extract fetch playwright scrap selenium spid
+crawl4ai	autom brows crawl scrap spid
+cron	action crontab github schedul workflow
+crontab	action cron github schedul workflow
+crypto	ciph decrypt encrypt hash key ssl tls
+cryptography	ciph decrypt encrypt hash key ssl tls
+csrf	cooki cros forgery request sit token
+csv	comma delimit excel fil panda separat
+curl	api command http post request
+cursor	ai assistant claud cod codex coding copilot
+d3	chart graph rawgraph visualiz
+dashboard	evalu grad mark scor total
+databas	duckdb join query schema select sqlit tabl
+datafram	csv groupby merg python read sery
+db	duckdb join query schema select sqlit tabl
+deadlin	form port submis submit upload
+debug	error except fix traceback
+deleg	agent subagent task
+deploy	cloud contain dock gradio heroku host netlify publish releas rend run serv streamlit vercel
+devtool	chrom consol element inspect network sourc
+diploma	certific credit grad result
+dns	cloudflar domain host namecheap nameserv record
+dock	build compos contain dockerfil imag run
+dockerfil	build contain dock imag run
+domain	cloudflar dns host namecheap nameserv record
+dotenv	api config credenti environ key password secret token variabl
+doubt	assistant ses support teach
 duckdb	databas datafram parquet query sql
-email	mail send smtp
-embed	cosin index semantic similar vector
-endpoint	api request rout url
-endterm	exam revis roe
-env	config dotenv environmentvariabl secret
-exam	asses endterm mark quiz roe
-excel	formula pivot powerquery sheet spreadsheet xlsx
-fastapi	api endpoint pydantic rout serv uvicorn
-ffmpeg	audio codec convert resiz
-finetun	lora model train
-flask	api endpoint rout serv
-functioncal	api json llm tool toolcal
-ga	assign dashboard gradedassign mark scor
-gcloud	cli cloud command deploy gcp
-gcp	appengin bigquery cloudbuild cloudrun cloudstorag computeengin deploy gcloud googlecloud
-gemini	ai apikey generat googlegemini llm
-geospati	coordin geojson latitud longitud map nominatim qgis
-git	branch clon commit github merg pul push rebas repo
-github	action git pag push repo repository
-githubpag	deploy githubio host portfolio sit static
-googlecloud	appengin bigquery cloudbuild cloudrun cloudstorag computeengin deploy gcloud gcp
-googlesheet	appsscript formula sheet spreadsheet
-gpt	api chatgpt llm model openai
-guardrail	filt guard llm moder safety
-heroku	deploy host
-host	cloudflar deploy netlify rend serv streamlit tunnel vercel
-html	beautifulsoup css pars selector webpag
-http	curl head post request respons status
-huggingfac	dataset inferenc model spac transform
-imag	compres format photo pictur pillow resiz
-inject	attack promptinject sqlinject xss
-json	api key object pars valu
-jupyt	cel kernel notebook python
-jwt	auth authentic ses token
-k8s	clust deploy kubernet pod
-kubernet	clust deploy k8s pod
-langchain	agent chain llm rag tool
-langsmith	langchain llm observabil trac
-latex	docu equat overleaf pdf typeset
-litellm	api key llmproxy openrout
-llama	localllm model ollama
-llamafil	gguf localllm model ollama
-llm	gemini gpt languagemodel model ollama openai prompt
-lmstudio	gguf localllm model ollama
-login	auth authentic oauth ses signin
-lora	adapt finetun peft train
-marimo	notebook python react
-mark	dashboard grad scor total
-markdown	format html md text
-marp	markdown present revealj slid
+embed	cosin index nearest neighbor search semantic similar vector
+encrypt	ciph decrypt hash key ssl tls
+endpoint	api callback http request rout url
+endterm	asses end exam mock quiz revis roe term test
+env	api config credenti environ key password secret token variabl
+environ	config python uv variabl venv virtu
+error	debug except fix traceback
+eval	benchmark evalu metric raga scor test
+evalu	benchmark eval metric raga scor test
+exam	asses end mock quiz revis roe term test
+excel	clean formula pivot power query sheet spreadsheet trim vlookup xlookup
+except	debug error fix traceback
+extens	cod editor studio termin visu
+faithful	evalu grounded hallucin raga
+fastapi	api doc endpoint pydantic rout serv swag uvicorn
+ffmpeg	audio convert extract fram subtitl
+finetun	adapt dataset fin lora train tun tuning
+firecrawl	autom brows crawl scrap spid
+flask	api endpoint python rout serv
+functioncal	api cal funct json tool
+ga	assign deadlin grad mark scor submis
+gcloud	app artifact bigquery build cloud comput deploy engin googl registry run shel storag vm
+gcp	app artifact bigquery build cloud comput deploy engin googl registry run shel storag vm
+gemini	api googl key llm model
+geojson	coordin latitud layer longitud map qgis
+geospati	coordin geojson latitud layer longitud map qgis
+gguf	llama local model ollama quantiz
+gis	coordin geojson latitud layer longitud map qgis
+git	branch clon commit control github merg pul push rebas repo vers
+github	action clon git pag pul push repo repository request workflow
+githubpag	deploy github host pag portfolio sit static
+glitch	app deploy frontend host static
+googleai	api gemini googl key llm model
+gpt	api chatgpt key llm model openai
+grad	dashboard evalu mark scor total
+gradio	app cloud commun dashboard deploy host interfac python
+grep	expres find match pattern regular replac
+grounded	evalu faithful hallucin raga
+guardrail	defens filt inject moder safety
+hallucin	evalu faithful grounded raga
+head	authoriz content http request respons typ
+headles	autom brows chromium locator scrap webdriv
+heroku	app deploy frontend host static
+host	cloud contain deploy dock gradio heroku netlify publish releas rend run serv streamlit vercel
+http	api certific curl encrypt head post request respons secur ssl status tls
+huggingfac	dataset fac hug model pipelin spac
+hybrid	bm25 fusion rerank retriev search
+ide	cod editor extens studio termin visu
+ideat	bootcamp cours introduct overview workshop
+idor	acces authoriz broken control level object
+imag	compres crop opencv photo pictur pillow resiz
+inject	attack command prompt sql
+jailbreak	attack bypas guardrail inject prompt
+javascript	nod npm npx packag typescript
+json	data format key object pars valu
+jupyt	cel kernel notebook python react
+jwt	authentic bear ses token
+k8s	clust contain deploy dock kubernet
+kaggl	competit data dataset notebook
+kubernet	clust contain deploy dock
+langchain	agent chain langgraph langsmith rag tool trac
+langgraph	agent chain langchain langsmith rag tool trac
+langsmith	agent chain evalu langchain langgraph llm observabil rag tool trac
+latex	docu markdown pdf present slid typst
+linux	bash command shel termin ubuntu
+litellm	api gateway key llm model openrout proxy
+llama	gguf local model ollama quantiz
+llamacp	gguf llama llm lm local model ollama pul run serv studio
+llamafil	gguf llama llm lm local model ollama pul run serv studio
+llm	api gemini gpt languag model ollama openai prompt
+lmstudio	gguf llama llm lm local model ollama pul run serv studio
+log	debug error fil info level
+login	authentic cooki jwt oauth ses token
+loop	acting agent observ reason reflect
+lora	adapt dataset fin train tun tuning
+marimo	cel kernel notebook python react
+mark	dashboard evalu grad scor total
+markdown	docu latex pdf present slid typst
+marp	docu latex markdown pdf present slid typst
 matplotlib	chart graph plot python visualiz
-mcp	client modelcontextprotocol serv tool
-mock	mocktest practic quiz roe
-netlify	deploy host static
-ngrok	expos localhost port publicurl tunnel
-nod	javascript nodej npm npx
+mcp	client context model prompt protocol resourc serv tool
+memory	agent context convers stat
+merg	control git github repository vers
+mock	asses end exam quiz revis roe term test
+model	api gemini gpt languag ollama openai prompt
+multiagent	agent deleg multi orchestr parallel subagent swarm
+multimod	audio imag model text
+n8n	app autom trig workflow zapi
+nameserv	cloudflar dns domain host namecheap record
+netlify	app deploy frontend host static
+ngrok	cloudflar expos localhost port public tunnel url
+nod	javascript npm npx packag typescript
 nominatim	geocod locat map openstreetmap
-npm	instal javascript nod npx packag
-npx	command nod npm packag
-oauth	authentic clientid clientsecret credenti googleoauth login oauth2 redirecturi
-ollama	llama localllm model pul run serv
-openai	apikey chatgpt gpt llm
-openrout	api key llm model proxy
-openstreetmap	geocod map nominatim osm
-orient	coursestructur introduct overview tool
-owasp	inject secur top10 vulnerabil
-pag	deploy githubpag host staticsit
-panda	csv datafram groupby merg python readcsv
-parquet	columnar datafram duckdb fil
-pars	beautifulsoup extract html json regex
-pdf	docu extract pars pypdf tabl
-pillow	compres crop imag python resiz
-pip	instal packag python uv venv
-playwright	browserautom chromium headles locator scrap
-plot	chart interact visualiz
-postman	api http request test
-powerbi	dashboard report visualiz
-powerquery	clean excel mcod transform
-project	evalu grad mark project1 project2 submis
-project1	evalu githubrepo grad project submis
-project2	evalu grad present project submis
-prompt	fewshot instruct promptengineer systemprompt
-promptengineer	fewshot instruct prompt systemprompt techniqu
-promptinject	attack guardrail inject jailbreak systemprompt
-puppet	autom brows chromium headles scrap
-pydantic	fastapi model python valid
-qgis	geospati layer map shapefil
-quantiz	bit gguf model
-quiz	exam quest scor test
-rag	chunk context embed retriev retrievalaugmentedgener vector
-raga	evalu faithful llm metric
-regex	grep match pattern regularexpres replac sed
-rend	deploy host servic web
-request	api devtool head http intercept modify post pythonrequest urllib
-rest	api endpoint http json
-revealj	markdown present slid
-roe	endterm exam mockro remoteonlineexam rulesofengag
-scrap	beautifulsoup crawl download extract fetch playwright selenium spid
-seaborn	chart plot python visualiz
-secret	apikey dotenv environmentvariabl password token
+notebook	cel kernel python react
+npm	javascript nod npx packag typescript
+npx	javascript nod npm packag typescript
+numpy	array matrix numeric python
+oauth	authentic client credenti googl id login redirect secret uri
+oauth2	authentic client credenti googl id login oauth redirect secret uri
+ocr	imag pdf scan text
+ollama	gguf llama llm lm local model pul run serv studio
+openai	api chatgpt gpt key llm model
+opencv	compres crop imag photo pictur pillow resiz
+openrefin	clean data refin spreadsheet
+openrout	api gateway key llm model proxy
+openstreetmap	geocod locat map nominatim
+orchestr	agent deleg multi parallel subagent swarm
+orient	bootcamp cours ideat introduct overview workshop
+osm	geocod locat map nominatim openstreetmap
+overleaf	docu latex markdown pdf present slid typst
+owasp	acces control inject secur top vulnerabil
+pag	deploy github host portfolio sit static
+panda	csv groupby merg python read sery
+parallel	async await concurrency thread
+parallelism	async await concurrency parallel thread
+parquet	columnar datafram duckdb fil sql
+pdf	docu extract pars tabl
+pdfplumb	docu extract pars pdf tabl
+peft	adapt dataset fin lora train tun tuning
+pii	anonymiz data mask person privacy sensit
+pillow	compres crop imag opencv photo pictur resiz
+pip	dependency environ instal packag python uv virtu
+pivot	aggreg excel group sheet tabl
+playwright	autom brows chromium headles locator scrap webdriv
+plot	chart graph python visualiz
+pod	clust contain deploy dock kubernet
+poetry	dependency environ instal packag python uv virtu
+postman	api client http request test
+power	bi dashboard excel query visualiz
+powerbi	bi dashboard excel power query visualiz
+powerquery	clean cod excel power query transform
+powershel	command shel termin window
+pric	budget cost llm token
+privacy	anonymiz data mask person pii sensit
+project	app evalu github grad mark repo scor submis
+project1	app evalu github grad mark project repo scor submis
+project2	app evalu github grad mark project repo scor submis
+prompt	chain engineer instruct output reason shot structur system
+promptengineer	chain engineer instruct output prompt reason shot structur system
+promptinject	attack exfiltr guardrail inject jailbreak leth prompt trifecta
+publish	cloud contain deploy dock gradio heroku host netlify releas rend run serv streamlit vercel
+puppet	autom brows chromium headles locator scrap webdriv
+pydantic	fastapi model python schema valid
+pypdf	docu extract pars pdf tabl
+pyproject	dependency environ instal packag python uv virtu
+pytest	assert test unit
+qgis	coordin geojson latitud layer longitud map
+quantiz	gguf llama local model ollama
+quiz	asses end exam mock revis roe term test
+rag	augment chunk context embed gener hybrid raga rerank retriev vector
+raga	context evalu faithful metric precis recal relevancy
+rawgraph	chart graph visualiz
+rebas	control git github repository vers
+regex	expres find match pattern regular replac
+releas	cloud contain deploy dock gradio heroku host netlify publish rend run serv streamlit vercel
+rend	app deploy frontend host static
+request	devtool head http intercept modify proxy
+rerank	bm25 fusion hybrid retriev search
+rest	api endpoint http json post
+retriev	augment chunk context embed gener hybrid raga rerank vector
+revealj	docu latex markdown pdf present slid typst
+revis	exam roe strategy tip
+roe	end engag exam mock onlin remot rul term
+sandbox	cod contain execut isol secur
+sanitiz	escap filt input valid
+sbom	bil chain dependency materi packag secur softwar sup
+schedul	action cron crontab github workflow
+scor	dashboard evalu grad mark total
+scrap	autom beautifulsoup brows crawl download extract fetch playwright selenium spid
+scrapy	autom brows crawl scrap spid
+seaborn	chart graph plot python visualiz
+secret	api config credenti environ key password token variabl
 secur	attack exploit inject owasp vulnerabil
-selector	css html scrap xpath
-selenium	autom brows scrap webdriv
-serv	api deploy host port
-shel	bash command script termin
-smtp	email mail python send
-speech	audio transcript tts voic whisp
-spreadsheet	cel excel formula googlesheet sheet
-sql	databas join query select tabl
-sqlit	databas db query sql tabl
-sqlmodel	databas fastapi orm sql
-streamlit	app communitycloud dashboard deploy host python
-structuredoutput	jsonschema llm pydantic responseformat
-submis	deadlin form github port submit upload
-ta	doubt ses tases teachingassistant
+sed	expres find match pattern regular replac
+selenium	autom brows chromium headles locator scrap webdriv
+semantic	cosin embed search similar vector
+semanticcach	cach prompt redis semantic
+serv	api cloud contain deploy dock endpoint gradio heroku host netlify port publish releas rend run streamlit vercel
+serverles	api deploy endpoint host port
+ses	authentic clas cooki jwt lectur liv login workshop
+shapefil	coordin geojson latitud layer longitud map qgis
+sheet	cel excel formula googl pivot
+shel	bash command linux script termin
+signin	authentic cooki jwt login oauth ses token
+similar	cosin embed search semantic vector
+slid	docu latex markdown pdf present typst
+speech	audio text transcript voic whisp
+spid	autom beautifulsoup brows crawl download extract fetch playwright scrap selenium
+spreadsheet	cel excel formula googl pivot sheet
+sql	duckdb join query schema select sqlit tabl
+sqlit	databas db fil query sql tabl
+sqlmodel	databas fastapi orm pydantic sql
+ssl	certific encrypt http secur tls
+ssrf	forgery intern request serv sid url
+strategy	exam revis roe tip
+streamlit	app cloud commun dashboard deploy host interfac python
+structur	format json output pydantic respons schema
+subagent	agent deleg multi orchestr parallel swarm
+submis	deadlin form port submit upload
+submit	deadlin form port submis upload
+sup	chain dependency packag sbom secur
+surviv	exam revis roe strategy tip
+swarm	agent deleg multi orchestr parallel subagent
+system	instruct messag prompt rol
+ta	assistant doubt ses support teach
 tableau	chart dashboard sheet visualiz
-toolcal	agent functioncal llm tool
-tts	audio elevenlab speech voic
-tunnel	cloudflar expos localhost ngrok port
-uv	packag pip pyproject python venv virtualenv
-vector	cosin embed nearestneighbor similar
-venv	pip python uv virtualenviron
-vercel	deploy frontend host
+termin	bash command linux script shel
+tesseract	imag ocr pdf scan text
+test	assert pytest unit
+tls	certific encrypt http secur ssl
+token	authentic bear context cost jwt ses tokeniz
+tool	api cal funct json
+toolcal	api cal funct json tool
+traceback	debug error except fix
+transcript	audio speech text voic whisp
+transform	dataset fac hug model pipelin spac
+tsv	comma delimit excel fil panda separat
+tts	audio elevenlab speech synthesis text voic
+tunnel	cloudflar expos localhost ngrok port public url
+uv	env instal packag pyproject python venv virtu
+uvicorn	asgi fastapi python serv
+vector	cosin embed index nearest neighbor search semantic similar
+vectordatabas	databas embed index search stor vector
+vectordb	databas embed index search stor vector
+venv	dependency environ instal packag python uv virtu
+vercel	app deploy frontend host static
+virtu	config environ python uv variabl venv
+virtualenv	dependency environ instal packag python uv virtu
 visualiz	chart dashboard graph plot visu
-vscod	editor extens ide termin visualstudiocod
-webhook	api callback http request
-whisp	audio openai speech transcript
-workflow	ci githubact pipelin yaml
-xss	crosssitescript inject javascript sanitiz
+viz	chart dashboard graph plot visu
+vllm	gguf llama llm lm local model ollama pul run serv studio
+vlookup	excel formula lookup match
+vscod	cod editor extens studio termin visu
+webhook	api callback http request rout url
+webmcp	agent brows mcp protocol tool web
+whisp	audio speech text transcript voic
+workflow	action ci cron github pipelin schedul yaml
+workshop	clas lectur liv ses
+xlookup	excel formula lookup match
+xml	data format key object pars valu
+xss	cros inject javascript sanitiz script sit
+yaml	data format key object pars valu
+zapi	app autom n8n trig workflow

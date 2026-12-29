@@ -8,12 +8,12 @@ if [ -z "$Q" ]; then
   Q="$(cat 2>/dev/null || true)"
 fi
 
-BASE="${TDS_BASE:-https://mayukhchatterjee7029.github.io/tds-video-finder}"
-FALLBACK="${TDS_FALLBACK:-https://raw.githubusercontent.com/mayukhchatterjee7029/tds-video-finder/main}"
+BASE="${TDS_BASE:-https://mayukhchatterjee7029.github.io/tds-video-finder-9c4e71b2}"
+FALLBACK="${TDS_FALLBACK:-https://raw.githubusercontent.com/mayukhchatterjee7029/tds-video-finder-9c4e71b2/main}"
 
 TMP="$(mktemp -d 2>/dev/null || echo "/tmp/tdsfind.$$")"
 mkdir -p "$TMP" 2>/dev/null || true
-cleanup() { rm -rf "$TMP" 2>/dev/null || true; }
+cleanup() { if [ -z "${TDS_KEEP:-}" ]; then rm -rf "$TMP" 2>/dev/null || true; fi; }
 trap cleanup EXIT
 
 json_escape() {
@@ -31,8 +31,8 @@ fi
 
 fetch_file() {
   rel="$1"; dest="$2"
-  curl -fsSL --compressed --connect-timeout 8 --max-time 25 --retry 2 --retry-delay 1 "$BASE/$rel" -o "$dest" 2>/dev/null && [ -s "$dest" ] && return 0
-  curl -fsSL --compressed --connect-timeout 8 --max-time 25 --retry 2 --retry-delay 1 "$FALLBACK/$rel" -o "$dest" 2>/dev/null && [ -s "$dest" ] && return 0
+  curl -fsSL --compressed --connect-timeout 4 --max-time 15 --retry 1 --retry-delay 1 "$BASE/$rel" -o "$dest" 2>/dev/null && [ -s "$dest" ] && return 0
+  curl -fsSL --compressed --connect-timeout 4 --max-time 15 --retry 1 --retry-delay 1 "$FALLBACK/$rel" -o "$dest" 2>/dev/null && [ -s "$dest" ] && return 0
   return 1
 }
 
@@ -86,7 +86,6 @@ function addterm(t, w,   old) {
 BEGIN {
   ns = split("a about above after again against all am an and any are as at be because been before being below between both but by can cannot could did do does doing down during each few for from further had has have having he her here hers herself him himself his how i if in into is it its itself me more most my myself no nor not of off on once only or other ought our ours ourselves out over own same she should so some such than that the their theirs them themselves then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours yourself yourselves also just like get got go going gonna want wanna need needs know see say says said think thought make makes made take takes took use used using uses one two three four five six seven eight nine ten ok okay yeah yes well really actually basically mean means example examples thing things way lot lots show shows showing shown video videos lecture lectures session sessions class classes course part parts time timestamps timestamp moment where when what which who how why please tell explain explained discuss discussed talk talked talking mention mentioned cover covered covering", SW, " ")
   for (i = 1; i <= ns; i++) stop[SW[i]] = 1
-  n = split("ments ment ations ation ings ing edly ed ers er ions ion ate al ity ness ive ous ly", SF, " ")
 }
 FILENAME == ARGV[1] {
   if (substr($0, 1, 1) != "#" && NF >= 2) {
@@ -116,7 +115,7 @@ END {
       e = split(exmap[t], ex, " ")
       for (j = 1; j <= e; j++) {
         x = ex[j]
-        if (length(x) >= 2 && !(x in stop)) addterm(x, 0.5)
+        if (length(x) >= 2 && !(x in stop)) addterm(x, 0.22)
       }
     }
   }
@@ -130,12 +129,12 @@ fi
 
 # Fetch postings buckets in parallel
 cut -f1 "$TMP/terms.tsv" | awk '{print substr($0,1,2)}' | sort -u > "$TMP/buckets.txt"
-post_files=""
 while IFS= read -r b; do
   [ -z "$b" ] && continue
   ( fetch_file "data/postings/$b.tsv" "$TMP/p_$b.tsv" ) &
 done < "$TMP/buckets.txt"
 wait
+post_files=""
 while IFS= read -r b; do
   [ -z "$b" ] && continue
   if [ -s "$TMP/p_$b.tsv" ]; then
@@ -147,7 +146,7 @@ if [ -z "$post_files" ]; then
   exit 0
 fi
 
-# Score and rank videos
+# Score chunks and aggregate nearby chunks (about a 4 minute discussion window) per video.
 # shellcheck disable=SC2086
 awk -v vfile="$TMP/videos.tsv" -v cfile="$TMP/chunks.tsv" -v tfile="$TMP/terms.tsv" '
 function stem(w,   n, suf, sl, i) {
@@ -214,42 +213,65 @@ FILENAME == tfile {
   idf = log(1 + (N - df + 0.5) / (df + 0.5))
   if (idf < 0) idf = 0
   w = wt[tok] * idf * (K1 + 1)
+  isb = (tok in base)
   for (i = 2; i <= NF; i++) {
     split($i, p, ":")
     cid = p[1] + 0; tf = p[2] + 0
     d = dl[cid] + 0; if (d <= 0) d = 1
     denom = tf + K1 * (1 - B + B * d / AVG)
-    if (denom > 0) cscore[cid] += w * tf / denom
+    if (denom <= 0) continue
+    contrib = w * tf / denom
+    if (isb) {
+      bscore[cid] += contrib
+      cmatch[cid]++
+    } else {
+      escore[cid] += contrib
+    }
   }
 }
 END {
   if (N <= 0) exit
-  for (v in title_stems) {
+  for (cid in escore) {
+    if (!(cid in bscore)) bscore[cid] = 0
+  }
+  for (cid in bscore) {
+    mb = cmatch[cid] + 0
+    cov = 1 + 0.30 * (mb - 1)
+    if (cov < 1) cov = 1
+    s = bscore[cid] * cov + 0.20 * escore[cid] * (mb > 0 ? 1 : 0.55)
+    if (s <= 0) continue
+    v = cvid[cid]
+    if (v == "") continue
+    t = cstart[cid] + 0
+    vsc[v SUBSEP t] = s
+  }
+  for (key in vsc) {
+    split(key, ka, SUBSEP)
+    v = ka[1]; t = ka[2] + 0
+    wsum = 0; wmaxs = -1; wmaxt = t
+    for (u = t - 60; u <= t + 120; u += 30) {
+      s = vsc[v SUBSEP u]
+      if (s > 0) {
+        wsum += s
+        if (s > wmaxs) { wmaxs = s; wmaxt = u }
+      }
+    }
+    if (!(v in wbest) || wsum > wbest[v]) {
+      wbest[v] = wsum
+      wtime[v] = wmaxt
+    }
+  }
+  for (v in wbest) {
     nt = 0
     for (t in base) {
       if (index(title_stems[v], " " t " ") > 0) nt++
     }
-    tb = 1 + 0.16 * nt
-    if (tb > 1.7) tb = 1.7
-    tboost[v] = tb
-  }
-  for (cid in cscore) {
-    v = cvid[cid]; s = cscore[cid]
-    if (s <= 0) continue
-    if (!(v in best1) || s > best1[v]) {
-      best3[v] = best2[v] + 0; best2[v] = best1[v] + 0; best1[v] = s; bstart[v] = cstart[cid]
-    } else if (!(v in best2) || s > best2[v]) {
-      best3[v] = best2[v] + 0; best2[v] = s
-    } else if (!(v in best3) || s > best3[v]) {
-      best3[v] = s
-    }
-  }
-  for (v in best1) {
-    sc = best1[v] + 0.22 * (best2[v] + best3[v])
-    if (v in tboost) sc *= tboost[v]
+    tb = 1 + 0.15 * nt
+    if (tb > 1.65) tb = 1.65
+    sc = wbest[v] * tb
     pr = prio[v] + 0
-    if (pr >= 2) sc *= 1.05
-    printf "%.6f\t%s\t%d\t%d\n", sc, v, bstart[v], pr
+    if (pr >= 2) sc *= 1.16
+    printf "%.6f\t%s\t%d\t%d\t%d\n", sc, v, wtime[v], pr, nt
   }
 }' "$TMP/videos.tsv" "$TMP/chunks.tsv" "$TMP/terms.tsv" $post_files \
   | sort -rn -k1,1 | head -n 5 > "$TMP/top.tsv"
@@ -261,15 +283,15 @@ fi
 
 if [ -n "${TDS_DEBUG:-}" ]; then
   echo "--- DEBUG top results ---" >&2
-  while IFS=$'\t' read -r score vid start prio; do
+  while IFS=$'\t' read -r score vid start prio nt; do
     title=$(awk -F'\t' -v id="$vid" '$1==id {print $4; exit}' "$TMP/videos.tsv")
-    echo "$score | https://www.youtube.com/watch?v=$vid&t=${start}s | prio=$prio | $title" >&2
+    echo "$score | https://www.youtube.com/watch?v=$vid&t=${start}s | prio=$prio | title_matches=$nt | $title" >&2
   done < "$TMP/top.tsv"
 fi
 
 printf '{"question":"%s","links":[' "$(json_escape "$Q")"
 first=1
-while IFS=$'\t' read -r score vid start prio; do
+while IFS=$'\t' read -r score vid start prio nt; do
   [ -z "$vid" ] && continue
   case "$start" in ''|*[!0-9]*) start=0 ;; esac
   if [ "$first" -eq 1 ]; then first=0; else printf ','; fi
